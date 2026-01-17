@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سُدَى | تعلّم نطق القرآن</title>
+  <meta name="description" content="سُدَى منصة هادئة لتعلّم نطق القرآن مع تمارين تفاعلية وخط عربي واضح." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loading-wrapper">
+    <div id="loading-content"></div>
+    <div id="loading-text">جاري التحميل...</div>
+  </div>
+
+  <div class="page" id="page">
+    <header>
+      <nav class="nav">
+        <div class="brand">
+          <div class="brand-mark">س</div>
+          <span>سُدَى</span>
+        </div>
+        <div class="nav-links">
+          <a href="#features">مزايا</a>
+          <a href="#steps">الخطوات</a>
+          <a href="#ai">الذكاء</a>
+        </div>
+        <div class="cta"></div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="notice">
+        <div style="font-weight: 800;">المحرك النشط الآن: محرك الذكاء الاصطناعي (تشغيل، تسجيل، تحليل تجريبي).</div>
+        <small>بقية التمارين والواجهات تحت التطوير حالياً.</small>
+      </section>
+
+      <section class="hero">
+        <div>
+          <h1>تجويد القرآن بإرشاد هادئ وواضح</h1>
+          <p>سُدَى تمنحك تمارين نطق مركزة، نماذج صوتية، وخط عربي نظيف لتتبع مخارج الحروف بسلاسة.</p>
+          <div class="pill-row">
+            <span class="pill">تمرين النون الساكنة</span>
+            <span class="pill">قياس فوري</span>
+            <span class="pill">تغذية راجعة بصرية</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#ai">ابدأ التمرين الآن</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="sound-check">
+            <div class="sound-box">
+              <div class="sound-row">
+                <div>
+                  <div>تجويد عينة</div>
+                  <strong class="arabic">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</strong>
+                </div>
+                <button class="ghost-btn" type="button" data-action="play">تشغيل</button>
+              </div>
+              <div class="meter"><span id="meter"></span></div>
+              <small>دقّة النطق الحالية: <span id="accuracy">32%</span></small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai" class="ai-card">
+        <div class="pill-row">
+          <span class="pill active">محرك ذكاء اصطناعي (نشط)</span>
+          <span class="pill muted">تجريبي محلي</span>
+        </div>
+        <h2 style="margin: 0; font-family: 'Amiri', serif;">صوت مرجعي + تسجيلك</h2>
+        <p class="ai-status" id="ai-status">المحرك نشط: شغّل التلاوة المرجعية ثم سجّل محاولتك ليُقيّمها النموذج.</p>
+        <div class="ai-form" style="margin-bottom: 6px; gap: 8px; display: grid; grid-template-columns: 1fr 1fr;">
+          <div>
+            <label for="ai-surah-select" style="font-weight: 700; color: #0b3c37;">اختر السورة</label>
+            <select class="surah-select" id="ai-surah-select" aria-label="اختيار السورة للاختبار"></select>
+          </div>
+          <div>
+            <label for="ai-ayah-select" style="font-weight: 700; color: #0b3c37;">اختر الآية</label>
+            <select class="surah-select" id="ai-ayah-select" aria-label="اختيار الآية للاختبار"></select>
+          </div>
+        </div>
+        <div class="ai-actions">
+          <button class="ghost-btn" type="button" id="play-ref">تشغيل التلاوة المرجعية</button>
+          <button class="ghost-btn" type="button" id="record-toggle">ابدأ التسجيل</button>
+          <button class="btn" type="button" id="analyze">تحليل النطق بالذكاء الاصطناعي</button>
+          <span class="pill muted" id="record-length">لم يبدأ التسجيل بعد</span>
+        </div>
+        <div class="ai-meter"><span id="ai-meter-fill"></span></div>
+        <small class="ai-status" id="ai-score">درجة التطابق لم تُحسب بعد.</small>
+
+        <div class="word-audit">
+          <div class="word-audit-head">
+            <strong>تدقيق كلمة كلمة (تجريبي)</strong>
+            <small>يتلوّن بعد التحليل لإبراز الكلمات الأضعف.</small>
+          </div>
+          <div class="word-badges" id="ayah-words"></div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="cards">
+          <article class="card">
+            <small>مسار واضح</small>
+            <h3>تقدّم خطواتي</h3>
+            <p>قسّم التلاوة إلى مقاطع قصيرة مع ملاحظات فورية على كل حرف.</p>
+          </article>
+          <article class="card">
+            <small>تنبيه بصري</small>
+            <h3>مؤشرات نطق</h3>
+            <p>ألوان هادئة تبرز الأخطاء دون تشتيت، مع نص عربي بحجم مريح.</p>
+          </article>
+          <article class="card">
+            <small>سماع واستجابة</small>
+            <h3>نموذج صوتي</h3>
+            <p>استمع للنطق الصحيح، ثم سجّل صوتك لتحصل على مقارنة مباشرة.</p>
+          </article>
+          <article class="card">
+            <small>عمل دون اتصال</small>
+            <h3>خفة وسرعة</h3>
+            <p>الصفحة بسيطة وخفيفة، تعمل بسلاسة على الهواتف والشاشات الكبيرة.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="steps">
+        <div class="timeline">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <strong>استمع للنموذج</strong>
+              <p>اضغط تشغيل لسماع التلاوة السليمة مع خط عربي واضح.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <strong>سجّل محاولتك</strong>
+              <p>ابدأ التسجيل، اقرأ الآية، وشاهد المؤشر اللوني يتفاعل.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <strong>قارن وتحسّن</strong>
+              <p>اطلع على النسبة المئوية للتطابق وحسّن المواضع الضعيفة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <span>سُدَى منصة تمارين نطق هادئة.</span>
+        <span>تصميم بسيط لعرض فكرة التمارين الصوتية.</span>
+      </div>
+    </footer>
+  </div>
+
+  <audio id="reference-audio" preload="auto" style="display: none;"></audio>
+  <audio id="surah-audio" preload="auto" style="display: none;"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
